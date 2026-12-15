@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطة توزيع منهاج مبادئ التكنولوجيا الصناعية</title>
+<meta name="claude:search" content="تطبيق عربي يعرض خطة توزيع منهاج مبادئ التكنولوجيا الصناعية على 12 أسبوعاً. يختار المستخدم الأسبوع فيرى الدروس النظرية والأنشطة المختبرية والحصص والملاحظات. تصميم نظيف يشبه المخطط الدراسي أو الجدول الأسبوعي.">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2a41;--mu:#5d6b82;--pri:#1f3a5f;--u1:#2563eb;--u2:#d97706;--ln:#dde3ee;--chip:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--tx:#e8edf7;--mu:#9aa8c2;--pri:#8fb4ff;--u1:#60a5fa;--u2:#fbbf24;--ln:#2a3756;--chip:#18223a}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--tx:#e8edf7;--mu:#9aa8c2;--pri:#8fb4ff;--u1:#60a5fa;--u2:#fbbf24;--ln:#2a3756;--chip:#18223a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.15rem;margin:0 0 2px;color:var(--pri)}.sub{color:var(--mu);font-size:.85rem;margin:0 0 14px}
+.stats{display:flex;gap:8px;margin-bottom:14px}.stats div{flex:1;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px;text-align:center;font-size:.8rem;color:var(--mu)}.stats b{display:block;font-size:1.05rem;color:var(--tx)}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
+.chip{border:1px solid var(--ln);background:var(--chip);color:var(--tx);border-radius:10px;padding:8px 0;font:inherit;font-weight:700;cursor:pointer;border-bottom:4px solid var(--c)}
+.chip[aria-pressed="true"]{background:var(--c);color:#fff}
+.legend{display:flex;gap:14px;font-size:.78rem;color:var(--mu);margin:8px 2px 14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.top{padding:14px 16px;color:#fff;background:var(--c)}.top small{opacity:.9}.top h2{margin:2px 0 0;font-size:1.05rem}
+.sec{padding:12px 16px;border-top:1px solid var(--ln)}.sec h3{margin:0 0 6px;font-size:.92rem;color:var(--c)}
+.sec ul{margin:0;padding-inline-start:20px}.sec li{margin-bottom:5px;font-size:.93rem}
+.lab li::marker{content:"🧪 "}.th li::marker{content:"📖 "}
+.tags{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--ln)}.tag{background:var(--bg);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700}
+.note{background:color-mix(in srgb,var(--c) 10%,transparent);font-size:.9rem}
+.nav{display:flex;gap:10px;margin-top:14px}.nav button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}.nav button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>خطة توزيع منهاج مبادئ التكنولوجيا الصناعية</h1>
+<p class="sub">الصف الأول الثانوي — المسار التكنولوجي | العام الدراسي 2026 / 2027</p>
+<div class="stats"><div><b>12</b>أسبوعاً</div><div><b>36</b>حصة نظرية</div><div><b>48</b>حصة عملية</div></div>
+<div class="chips" id="chips"></div>
+<div class="legend"><span><i style="background:var(--u1)"></i>الوحدة 1: أسس الكهرباء</span><span><i style="background:var(--u2)"></i>الوحدة 2: الإلكترونيات</span></div>
+<div id="view"></div>
+<div class="nav"><button id="next">الأسبوع التالي ›</button><button id="prev">‹ الأسبوع السابق</button></div>
+</div>
+<script>
+var M=["الشهر الأول","الشهر الثاني","الشهر الثالث"];
+var W=[
+[1,"الدرس الأول: مبادئ الكهرباء (1)",["النظرية الذرية والإلكترونات الحرة والشوارد (ح1)","الكهرباء الساكنة والمجال الكهربائي وتصنيف المواد (ح2)","التيار الكهربائي، فرق الجهد، الدارة البسيطة والمقاومة (ح3)"],["تعليمات السلامة المهنية في المختبر (PPE)","التعرف على جهاز الأوميتر الرقمي والتماثلي وطرق قياس V, I, R واختبار الاستمرارية (1.5 س)","التمرين 1: قانون أوم وإيجاد قيمة مقاومة مجهولة Rx (2.5 س)"],"ربط قياسات الأوميتر بالدارة البسيطة."],
+[1,"الدرس الأول: مبادئ الكهرباء (2)",["توصيل البطاريات (تسلسلي، تفرعي، مختلط) (ح4)","قانون أوم وقانونا كيرشوف للتيار والجهد وتطبيقاتها (ح5)","الاستطاعة الكهربائية والطاقة المستهلكة وحل تقويم الدرس (ح6)"],["التمرين 2: التحقق عملياً من قانون كيرشوف للتيار (2 س)","التمرين 3: التحقق عملياً من قانون كيرشوف للجهد، منبعان متعاكسان ومتوافقان (2 س)"],"حل تقويم الدرس الأول ص 22."],
+[1,"الدرس الثاني: المقاومات الكهربائية (1)",["العوامل المؤثرة في مقاومة الناقل R = ρ L/A (ح7)","أنواع المقاومات الثابتة: الكربونية، السلكية، السطحية SMD (ح8)","المقاومات المتغيرة (مجزئ الجهد) والخاصة NTC, PTC, VDR, LDR (ح9)"],["التمرين 4: قياس الاستطاعة في دارات التسلسل والتفرع (2 س)","التمرين 5: توصيل المقاومات تسلسلاً وتفرعاً (2 س)"],"مقارنة القيم المقاسة مع المحسوبة نظرياً."],
+[1,"الدرس الثاني: المقاومات الكهربائية (2)",["أنظمة الترميز اللوني (الرباعي والخماسي) والسطحي (ح10)","توصيل المقاومات (تسلسل، تفرع، مختلط) وأعطالها (ح11)","حصة تطبيقات ومسائل: حل تقويم الدرس ومراجعة (ح12)"],["تابع التمرين 5: التوصيل المختلط للمقاومات (2 س)","التمرين 6: دراسة خواص المقاومات الحرارية NTC و PTC (ح1: تجربة NTC) (2 س)"],"حل مسائل تقويم الدرس ص 39-40."],
+[1,"الدرس الثالث: المكثفات الكهربائية (1)",["مبدأ عمل المكثف وتركيبه وسعته والطاقة المخزنة فيه (ح13)","أنواع المكثفات الثابتة: الورقية، البلاستيكية، السيراميك، الكيميائية، التنتاليوم (ح14)","المكثفات المتغيرة ومواصفات المكثف وتطبيقات حسابية (ح15)"],["تابع التمرين 6: استكمال تجربة المقاومة PTC ورسم المنحنيين (ح2) (2 س)","التمرين 7: المقاومة المتعلقة بفرق الجهد VDR ورسم منحني الخواص (2 س)"],"التنبيه لقطبية المكثفات الكيميائية."],
+[1,"الدرس الثالث: المكثفات الكهربائية (2)",["توصيل المكثفات: التسلسلي والتفرعي والمختلط (ح16)","شحن وتفريغ المكثف والثابت الزمني τ = RC (ح17)","الترميز الرقمي واللوني للمكثفات وأعطالها وحل الأنشطة (ح18)"],["التمرين 8: المقاومة الضوئية LDR ورسم منحني الخواص (2 س)","التمرين 9: تحديد قيمة سعة المكثف باستخدام مقياس RCL والطريقة المباشرة (2 س)"],"تفريغ المكثفات الكبيرة قبل الفحص وحل أنشطة ص 51."],
+[1,"الدرس الرابع: الملف الكهربائي (1)",["معامل التحريض الذاتي (L) والعوامل المؤثرة فيه (ح19)","القوة المحركة الكهربائية التحريضية العكسية والقوس الكهربائي (ح20)","تصنيف الملفات حسب مادة القلب والتردد وتطبيقاتها (ح21)"],["التمرين 10: التوصيل التسلسلي والتفرعي للمكثفات ومقارنتها بالحساب النظري (4 س)"],"مقارنة السعة المكافئة المقاسة مع المحسوبة."],
+[1,"الدرس الرابع: الملف الكهربائي (2)",["توصيل الملفات: تسلسلي، تفرعي، مختلط (ح22)","سلوك الملف في دارات التيار المستمر (RL) والثابت الزمني τ = L/R ومقارنة المكثف بالملف (ح23)","حصة تقويم ومراجعة: حل تقويم الوحدة الأولى ص 60 (ح24)"],["التمرين 11: التوصيل التسلسلي والتفرعي للملفات بمقياس RCL ومقارنتها بالنظري (4 س)"],"حل تقويم الوحدة الأولى ص 60."],
+[2,"الدرس الأول: الثنائي العادي (p-n Diode)",["بنية الوصلة p-n ومنطقة العبور والكمون الحاجز (ح25)","الانحياز الأمامي والعكسي ومنحني الخواص ومواصفات الثنائيات Si و Ge (ح26)","قراءة النشرات الفنية للثنائيات وحل تقويم الدرس (ح27)"],["مدخل عملي إلى جهاز راسم الإشارة (Oscilloscope) وطرق قياس الجهد والتردد (2 س)","التمرين 1: فحص الثنائيات وتحديد أطرافها بالأوميتر (2 س)"],"التمييز بين 0.7V للسيليكون و 0.3V للجرمانيوم."],
+[2,"الدرس الثاني: الثنائي كعنصر في دارة إلكترونية + زينر (1)",["الدارة الأساسية للثنائي، رسم خط الحمل، وتحديد نقطة التشغيل Q (ح28)","حل تطبيقات ومسائل على خط الحمل ونقطة التشغيل ص 98-99 (ح29)","الدرس الثالث: ثنائي زينر (Zener Diode) وتنظيم الجهد (ح30)"],["التمرين 2: بناء دارتي الانحياز الأمامي والعكسي لثنائي السيليكون والجرمانيوم ورسم منحنيات الخواص (4 س)"],"حل تقويم الدرس الثاني ص 99."],
+[2,"الدرس الثالث: الثنائيات الخاصة (2)",["ثنائي الإصدار الضوئي (LED) وثنائي الأشعة تحت الحمراء (IR) وحساب مقاومة الحماية (ح31)","الثنائي الضوئي (Photodiode) وطيف الحساسية وتطبيقاته (ح32)","حصة تطبيقات وحل تقويم الدرس الثالث ص 106-107 (ح33)"],["التمرين 3: بناء دارة مصباح كهربائي OAP12 وثنائي ضوئي ورسم المنحني (2 س)","التمرين 4: بناء دارة LED وثنائي الأشعة تحت الحمراء TiL38 (ح1: اختبار LED) (2 س)"],"حل تقويم الدرس الثالث ص 106-107."],
+[2,"الدرس الرابع: الترانزستورات ثنائية القطبية (BJT)",["بنية الترانزستور (NPN, PNP) وفحصه بالأفوميتر (ح34)","مبدأ العمل ومناطق العمل (الفعالة، القطع، التشبع) والترانزستور كمفتاح ومكبر (ح35)","حصة ختامية: حل تقويم الدرس الرابع ص 118 وتقويم الوحدة (ح36)"],["تابع التمرين 4: استكمال قياس ثنائي الأشعة تحت الحمراء TiL38 ورسم منحني خواصه (ح2) (1.5 س)","التمرين 5: بناء دارة ترانزستور ثنائي القطبية وحساب عامل التكبير β مع التقييم العملي النهائي (2.5 س)"],"حل تقويم الدرس الرابع ص 118 وتقويم الوحدة."]
+];
+var UN=["","الوحدة الأولى: أسس الكهرباء","الوحدة الثانية: الإلكترونيات"];
+var cur=0,chips=document.getElementById("chips"),view=document.getElementById("view");
+function li(a){return a.map(function(x){return "<li>"+x+"</li>"}).join("")}
+function show(i){
+cur=i;var w=W[i],c=w[0]==1?"var(--u1)":"var(--u2)";
+[].forEach.call(chips.children,function(b,k){b.setAttribute("aria-pressed",k==i)});
+view.innerHTML='<div class="card" style="--c:'+c+'"><div class="top"><small>الأسبوع '+(i+1)+" — "+M[Math.floor(i/4)]+" — "+UN[w[0]]+"</small><h2>"+w[1]+'</h2></div>'
++'<div class="sec th"><h3>الدروس والمفردات النظرية (3 حصص)</h3><ul>'+li(w[2])+'</ul></div>'
++'<div class="sec lab"><h3>الأنشطة والتطبيقات المخبرية (4 حصص)</h3><ul>'+li(w[3])+'</ul></div>'
++'<div class="tags"><span class="tag">3 نظري</span><span class="tag">4 عملي</span></div>'
++'<div class="sec note"><h3>ملاحظات</h3>'+w[4]+'</div></div>';
+document.getElementById("prev").disabled=i==0;document.getElementById("next").disabled=i==11;
+}
+W.forEach(function(w,i){var b=document.createElement("button");b.className="chip";b.textContent=i+1;b.style.setProperty("--c",w[0]==1?"var(--u1)":"var(--u2)");b.onclick=function(){show(i)};chips.appendChild(b)});
+document.getElementById("prev").onclick=function(){if(cur>0)show(cur-1)};
+document.getElementById("next").onclick=function(){if(cur<11)show(cur+1)};
+show(0);
+</script>
+</body>
+</html>
